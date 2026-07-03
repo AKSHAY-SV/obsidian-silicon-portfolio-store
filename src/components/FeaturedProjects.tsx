@@ -68,12 +68,16 @@ export default function FeaturedProjects({ setActiveTab }: FeaturedProjectsProps
   };
 
   const handleViewDetails = (projectId: string) => {
-    try {
-      sessionStorage.setItem('selected_project_id', projectId);
-    } catch (e) {
-      console.error('[FeaturedProjects] Session storage error:', e);
+    let slug = '';
+    if (projectId === 'rv32im-core') slug = 'rv32im-processor';
+    else if (projectId === 'l2-cache-controller') slug = 'cache-memory';
+    else if (projectId === 'rv32im-soc-processor') slug = 'rv32im-processor';
+
+    if (slug) {
+      setActiveTab(`/projects/${slug}`);
+    } else {
+      setActiveTab('projects');
     }
-    setActiveTab('projects');
   };
 
   return (

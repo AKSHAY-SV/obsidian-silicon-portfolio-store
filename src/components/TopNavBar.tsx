@@ -4,8 +4,8 @@ import { NavTab } from '../types';
 import { motion } from 'motion/react';
 
 interface TopNavBarProps {
-  activeTab: NavTab;
-  setActiveTab: (tab: NavTab) => void;
+  activeTab: NavTab | string;
+  setActiveTab: (tab: NavTab | string) => void;
   onSearchOpen: () => void;
   onSettingsOpen: () => void;
   onSystemStatusOpen: () => void;
@@ -57,7 +57,7 @@ export default function TopNavBar({
         {/* Nav Links Center (Desktop) */}
         <nav className="hidden lg:flex h-full items-center gap-1.5 xl:gap-3" aria-label="Main Navigation">
           {navItems.map((item) => {
-            const isActive = activeTab === item.id;
+            const isActive = activeTab === item.id || (item.id === 'projects' && typeof activeTab === 'string' && activeTab.startsWith('/projects/'));
             if (item.highlight) {
               return (
                 <button
@@ -170,7 +170,7 @@ export default function TopNavBar({
         <div className="absolute top-16 left-0 right-0 border-b border-[rgba(255,255,255,0.1)] bg-[#0a0a0afc] p-4 backdrop-blur-xl lg:hidden animate-in slide-in-from-top-4 duration-250">
           <nav className="flex flex-col gap-1.5">
             {navItems.map((item) => {
-              const isActive = activeTab === item.id;
+              const isActive = activeTab === item.id || (item.id === 'projects' && typeof activeTab === 'string' && activeTab.startsWith('/projects/'));
               return (
                 <button
                   key={item.id}

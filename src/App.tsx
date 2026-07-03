@@ -5,6 +5,8 @@ import TopNavBar from './components/TopNavBar';
 import Footer from './components/Footer';
 import InteractiveHeroCanvas from './components/InteractiveHeroCanvas';
 import ProjectsLibrary from './components/ProjectsLibrary';
+import { DETAILED_PROJECTS } from './data/detailedProjects';
+import ProjectDetailPage from './components/ProjectDetailPage';
 import SecurePortal from './components/SecurePortal';
 
 import About from './components/About';
@@ -32,15 +34,16 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>(() => {
+  const [activeTab, setActiveTab] = useState<NavTab | string>(() => {
     const path = window.location.pathname;
     if (path === '/admin' || path === '/admin/login') return 'admin';
     if (path === '/admin/dashboard') return 'admin-dashboard';
     if (path === '/request-access') return 'access-request';
+    if (path.startsWith('/projects/')) return path;
     const cleanPath = path.replace(/^\//, '');
-    const knownTabs: NavTab[] = ['home', 'about', 'projects', 'contact', 'access-request', 'portal', 'admin', 'admin-dashboard'];
-    if (knownTabs.includes(cleanPath as any)) {
-      return cleanPath as NavTab;
+    const knownTabs: string[] = ['home', 'about', 'projects', 'contact', 'access-request', 'portal', 'admin', 'admin-dashboard'];
+    if (knownTabs.includes(cleanPath)) {
+      return cleanPath;
     }
     return 'home';
   });
@@ -117,6 +120,8 @@ export default function App() {
       targetPath = '/admin/dashboard';
     } else if (activeTab === 'access-request') {
       targetPath = '/request-access';
+    } else if (typeof activeTab === 'string' && activeTab.startsWith('/projects/')) {
+      targetPath = activeTab;
     } else if (activeTab !== 'home') {
       targetPath = `/${activeTab}`;
     }
@@ -136,10 +141,12 @@ export default function App() {
         setActiveTab('admin-dashboard');
       } else if (path === '/request-access') {
         setActiveTab('access-request');
+      } else if (path.startsWith('/projects/')) {
+        setActiveTab(path);
       } else {
         const cleanPath = path.replace(/^\//, '');
-        const knownTabs: NavTab[] = ['home', 'about', 'projects', 'contact', 'access-request', 'portal', 'admin', 'admin-dashboard'];
-        if (knownTabs.includes(cleanPath as any)) {
+        const knownTabs: string[] = ['home', 'about', 'projects', 'contact', 'access-request', 'portal', 'admin', 'admin-dashboard'];
+        if (knownTabs.includes(cleanPath)) {
           setActiveTab(cleanPath as NavTab);
         } else {
           setActiveTab('home');
@@ -333,7 +340,23 @@ Tapeouts: RV32IM SoC – 5-Stage Pipelined RISC-V Processor (TSMC 7nm), L2 MESI 
         {activeTab === 'about' && <About />}
 
         {/* PROJECTS LIBRARY VIEW */}
-        {activeTab === 'projects' && <ProjectsLibrary />}
+        {activeTab === 'projects' && <ProjectsLibrary setActiveTab={setActiveTab} />}
+
+        {/* PROJECT DETAIL PAGES */}
+        {typeof activeTab === 'string' && activeTab.startsWith('/projects/') && (() => {
+          const slug = activeTab.replace('/projects/', '');
+          const project = DETAILED_PROJECTS.find(p => p.slug === slug || p.id === slug);
+          if (project) {
+            return (
+              <ProjectDetailPage 
+                project={project} 
+                onBack={() => setActiveTab('projects')} 
+              />
+            );
+          } else {
+            return <ProjectsLibrary setActiveTab={setActiveTab} />;
+          }
+        })()}
 
         {/* CONTACT VIEW */}
         {activeTab === 'contact' && <Contact />}

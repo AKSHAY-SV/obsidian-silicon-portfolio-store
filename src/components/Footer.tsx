@@ -3,7 +3,7 @@ import { Cpu, Github, Linkedin, Rss, Share2, Shield, Heart } from 'lucide-react'
 import { NavTab } from '../types';
 
 interface FooterProps {
-  setActiveTab: (tab: NavTab) => void;
+  setActiveTab: (tab: NavTab | string) => void;
   onSystemStatusOpen: () => void;
   onSecureDoubleClick?: () => void;
 }

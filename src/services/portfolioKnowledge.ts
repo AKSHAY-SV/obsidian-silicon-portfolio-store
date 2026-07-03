@@ -163,30 +163,6 @@ export const PORTFOLIO_KNOWLEDGE: PortfolioKnowledgeBase = {
       ]
     },
     {
-      id: "mixed-sig-adc",
-      name: "Mixed Signal ADC",
-      category: "Analog Design",
-      tagline: "8-Bit Successive Approximation Register (SAR) ADC",
-      description: "Custom transistor-level analog/digital mixed SAR ADC. Features an R-2R digital-to-analog ladder, low-power comparator, and digital control register, developed in a 180nm process node.",
-      techStack: ["LTspice", "Cadence Virtuoso", "Microwind", "TSMC 180nm PDK"],
-      metrics: {
-        resolution: "8-bit binary",
-        samplingRate: "1 MS/s",
-        staticPower: "45 uW @ 1.8V"
-      },
-      specs: [
-        { label: "Process Node", value: "TSMC 180nm PDK" },
-        { label: "Resolution", value: "8-Bit Successive Approximation" },
-        { label: "Sampling Speed", value: "1 Mega Sample per second" }
-      ],
-      challenges: [
-        {
-          problem: "DAC mismatches and comparator voltage offsets caused non-monotonic output codes and severe differential non-linearity.",
-          solution: "Designed the DAC ladder using strict common-centroid physical layouts and optimized comparator input transistor sizing to bound offsets under 2mV."
-        }
-      ]
-    },
-    {
       id: "eight-bit-computer",
       name: "8-BIT_COMPUTER",
       category: "Computer Architecture",
