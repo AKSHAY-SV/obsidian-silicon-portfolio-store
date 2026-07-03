@@ -1,63 +1,54 @@
 import { initializeApp, getApp, getApps, FirebaseApp } from 'firebase/app';
 import { getAuth, Auth } from 'firebase/auth';
 import { getFirestore, Firestore } from 'firebase/firestore';
+import firebaseConfigJson from '../../firebase-applet-config.json';
 
 // Safely access import.meta.env supporting both dev and build states
 const env = (import.meta as any).env || {};
 
-// Required Firebase configuration keys for standard web app functionality
-const REQUIRED_KEYS = [
-  'VITE_FIREBASE_API_KEY',
-  'VITE_FIREBASE_AUTH_DOMAIN',
-  'VITE_FIREBASE_PROJECT_ID',
-  'VITE_FIREBASE_APP_ID'
-] as const;
-
-// Optional but recommended Firebase configuration keys
-const OPTIONAL_KEYS = [
-  'VITE_FIREBASE_STORAGE_BUCKET',
-  'VITE_FIREBASE_MESSAGING_SENDER_ID',
-  'VITE_FIREBASE_MEASUREMENT_ID',
-  'VITE_FIREBASE_DATABASE_ID'
-] as const;
+// Helper to get configuration with environment variables taking priority over local config file
+const configApiKey = env.VITE_FIREBASE_API_KEY || firebaseConfigJson.apiKey;
+const configAuthDomain = env.VITE_FIREBASE_AUTH_DOMAIN || firebaseConfigJson.authDomain;
+const configProjectId = env.VITE_FIREBASE_PROJECT_ID || firebaseConfigJson.projectId;
+const configAppId = env.VITE_FIREBASE_APP_ID || firebaseConfigJson.appId;
+const configStorageBucket = env.VITE_FIREBASE_STORAGE_BUCKET || firebaseConfigJson.storageBucket;
+const configMessagingSenderId = env.VITE_FIREBASE_MESSAGING_SENDER_ID || firebaseConfigJson.messagingSenderId;
+const configMeasurementId = env.VITE_FIREBASE_MEASUREMENT_ID || firebaseConfigJson.measurementId;
+const configDatabaseId = env.VITE_FIREBASE_DATABASE_ID || firebaseConfigJson.firestoreDatabaseId;
 
 /**
  * Checks if the Firebase client SDK is fully and correctly configured.
  * 
- * @returns {boolean} True if all required environment variables are present, false otherwise.
+ * @returns {boolean} True if all required configuration keys are present, false otherwise.
  */
 export function isFirebaseConfigured(): boolean {
-  return REQUIRED_KEYS.every(key => !!env[key]);
+  return !!(configApiKey && configAuthDomain && configProjectId && configAppId);
 }
 
 // Perform verification on module load to warn developers early
-const missingRequired = REQUIRED_KEYS.filter(key => !env[key]);
-const missingOptional = OPTIONAL_KEYS.filter(key => !env[key]);
+const missingRequired: string[] = [];
+if (!configApiKey) missingRequired.push('VITE_FIREBASE_API_KEY');
+if (!configAuthDomain) missingRequired.push('VITE_FIREBASE_AUTH_DOMAIN');
+if (!configProjectId) missingRequired.push('VITE_FIREBASE_PROJECT_ID');
+if (!configAppId) missingRequired.push('VITE_FIREBASE_APP_ID');
 
 if (missingRequired.length > 0) {
   console.error(
-    `[Firebase Configuration Error] Missing required Firebase environment variables:\n` +
+    `[Firebase Configuration Error] Missing required Firebase configuration keys:\n` +
     missingRequired.map(key => `  - ${key}`).join('\n') +
     `\nPlease define these in your .env or platform settings. Access to database services may be unavailable or fail.`
   );
 }
 
-if (missingOptional.length > 0) {
-  console.info(
-    `[Firebase Configuration Info] Missing optional Firebase environment variables:\n` +
-    missingOptional.map(key => `  - ${key}`).join('\n')
-  );
-}
-
 // Safe default/dummy config for environment initialization to prevent early module load crash if variables are omitted
 const firebaseConfig = {
-  apiKey: env.VITE_FIREBASE_API_KEY || 'MISSING_API_KEY',
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || 'MISSING_AUTH_DOMAIN',
-  projectId: env.VITE_FIREBASE_PROJECT_ID || 'placeholder-project-id',
-  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET || undefined,
-  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID || undefined,
-  appId: env.VITE_FIREBASE_APP_ID || 'MISSING_APP_ID',
-  measurementId: env.VITE_FIREBASE_MEASUREMENT_ID || undefined,
+  apiKey: configApiKey || 'MISSING_API_KEY',
+  authDomain: configAuthDomain || 'MISSING_AUTH_DOMAIN',
+  projectId: configProjectId || 'placeholder-project-id',
+  storageBucket: configStorageBucket || undefined,
+  messagingSenderId: configMessagingSenderId || undefined,
+  appId: configAppId || 'MISSING_APP_ID',
+  measurementId: configMeasurementId || undefined,
 };
 
 /**
@@ -72,9 +63,8 @@ export const app: FirebaseApp = getApps().length === 0
  * The initialized Firestore Database instance.
  * Supports custom database IDs via VITE_FIREBASE_DATABASE_ID if provided.
  */
-const databaseId = env.VITE_FIREBASE_DATABASE_ID;
-export const db: Firestore = databaseId 
-  ? getFirestore(app, databaseId) 
+export const db: Firestore = configDatabaseId 
+  ? getFirestore(app, configDatabaseId) 
   : getFirestore(app);
 
 /**

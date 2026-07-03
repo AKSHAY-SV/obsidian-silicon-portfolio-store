@@ -75,7 +75,6 @@ export type NavTab =
   | 'home' 
   | 'about' 
   | 'projects' 
-  | 'resume' 
   | 'contact'
   | 'access-request'
   | 'portal'

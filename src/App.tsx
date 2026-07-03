@@ -8,7 +8,6 @@ import ProjectsLibrary from './components/ProjectsLibrary';
 import SecurePortal from './components/SecurePortal';
 
 import About from './components/About';
-import Resume from './components/Resume';
 import Contact from './components/Contact';
 import AccessRequest from './components/AccessRequest';
 import AdminLogin from './components/AdminLogin';
@@ -18,7 +17,7 @@ import SiliconCopilot from './components/copilot/SiliconCopilot';
 import { auth } from './firebase/firebase';
 
 import WorkstationDashboard from './components/WorkstationDashboard';
-import EngineeringRoadmap from './components/EngineeringRoadmap';
+import FeaturedProjects from './components/FeaturedProjects';
 import RV32IMShowcase from './components/RV32IMShowcase';
 import DesignFlowVisualizer from './components/DesignFlowVisualizer';
 import EngineeringToolchain from './components/EngineeringToolchain';
@@ -39,7 +38,7 @@ export default function App() {
     if (path === '/admin/dashboard') return 'admin-dashboard';
     if (path === '/request-access') return 'access-request';
     const cleanPath = path.replace(/^\//, '');
-    const knownTabs: NavTab[] = ['home', 'about', 'projects', 'resume', 'contact', 'access-request', 'portal', 'admin', 'admin-dashboard'];
+    const knownTabs: NavTab[] = ['home', 'about', 'projects', 'contact', 'access-request', 'portal', 'admin', 'admin-dashboard'];
     if (knownTabs.includes(cleanPath as any)) {
       return cleanPath as NavTab;
     }
@@ -139,7 +138,7 @@ export default function App() {
         setActiveTab('access-request');
       } else {
         const cleanPath = path.replace(/^\//, '');
-        const knownTabs: NavTab[] = ['home', 'about', 'projects', 'resume', 'contact', 'access-request', 'portal', 'admin', 'admin-dashboard'];
+        const knownTabs: NavTab[] = ['home', 'about', 'projects', 'contact', 'access-request', 'portal', 'admin', 'admin-dashboard'];
         if (knownTabs.includes(cleanPath as any)) {
           setActiveTab(cleanPath as NavTab);
         } else {
@@ -230,33 +229,43 @@ Tapeouts: RV32IM SoC – 5-Stage Pipelined RISC-V Processor (TSMC 7nm), L2 MESI 
           <div className="relative">
             
             {/* Section 1: Hero Scene */}
-            <section className="relative min-h-[85vh] w-full flex items-center justify-center border-b border-[rgba(255,255,255,0.06)] overflow-hidden py-16 sm:py-24 md:py-32" id="hero-section">
+            <section className="relative min-h-[90vh] w-full flex items-center justify-center border-b border-[rgba(255,255,255,0.06)] overflow-hidden py-16 sm:py-24 md:py-32" id="hero-section">
               {/* Interactive Vector 3D background */}
               <InteractiveHeroCanvas />
 
+              {/* Silicon Wafer Design Grid Background */}
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(167,139,250,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(167,139,250,0.015)_1px,transparent_1px)] bg-[size:5rem_5rem] z-0 pointer-events-none" />
+
+              {/* Ambient Glowing Silicon Nodes */}
+              <div className="absolute top-1/4 left-1/4 w-[30rem] h-[30rem] bg-[#a78bfa]/3 rounded-full blur-[100px] pointer-events-none z-0 animate-pulse duration-[8s]" />
+              <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-[#e879f9]/2 rounded-full blur-[100px] pointer-events-none z-0 animate-pulse duration-[12s]" />
+
               {/* Radial gradient mask to guarantee flawless typographic contrast */}
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(10,10,10,0.2)_0%,rgba(10,10,10,0.85)_100%)] pointer-events-none z-1" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(10,10,10,0.15)_0%,rgba(10,10,10,0.9)_100%)] pointer-events-none z-1" />
 
               {/* Glassmorphic Title overlay card */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.98, y: 15 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8"
+                className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8 space-y-4"
               >
-                <motion.span
-                  initial={{ opacity: 0, letterSpacing: '0.12em' }}
-                  animate={{ opacity: 1, letterSpacing: '0.22em' }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
-                  className="text-[#a78bfa] font-mono text-xs uppercase tracking-[0.22em] mb-6 block font-bold"
+                <motion.div
+                  initial={{ opacity: 0, y: -5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.3 }}
+                  className="inline-flex items-center gap-2 rounded-full px-3 py-1 bg-slate-950/80 border border-slate-800 font-mono text-[10px] tracking-widest text-[#a78bfa] uppercase"
                 >
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                   ⚡ INTEGRATED CIRCUITS & SYSTEMS RESEARCH // v1.0.0
-                </motion.span>
-                <h1 className="font-display text-4xl font-black tracking-tight leading-[1.05] text-white sm:text-6xl md:text-7xl lg:text-8xl uppercase">
+                </motion.div>
+
+                <h1 className="font-display text-4xl font-extrabold tracking-tight leading-[1.05] text-white sm:text-6xl md:text-7xl lg:text-8xl uppercase pt-2">
                   Akshay Srikrishnan:<br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#a78bfa] via-[#c084fc] to-[#e879f9] drop-shadow-md">Architecting Silicon</span>
                 </h1>
-                <p className="mx-auto mt-8 max-w-2xl font-sans text-base sm:text-lg text-slate-300 leading-relaxed">
+                
+                <p className="mx-auto mt-6 max-w-3xl font-sans text-base sm:text-lg text-slate-300 leading-relaxed font-light">
                   Designing synthesizable micro-architectures, low-latency coherent cache fabrics, high-speed interconnect switches, and automating silicon physical implementation GDS flows.
                 </p>
                 
@@ -264,13 +273,13 @@ Tapeouts: RV32IM SoC – 5-Stage Pipelined RISC-V Processor (TSMC 7nm), L2 MESI 
                 <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
                   <button
                     onClick={() => setActiveTab('projects')}
-                    className="w-full sm:w-auto rounded-lg bg-[#a78bfa] px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#0a0a0a] hover:bg-[#b49dfb] active:scale-95 transition-all shadow-lg shadow-[#a78bfa]/25 duration-200 cursor-pointer hover:shadow-[#a78bfa]/40"
+                    className="w-full sm:w-auto rounded-lg bg-gradient-to-r from-[#a78bfa] to-[#c084fc] px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#0a0a0a] hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-[#a78bfa]/20 duration-200 cursor-pointer"
                   >
                     Explore Architecture
                   </button>
                   <button
                     onClick={() => setActiveTab('about')}
-                    className="w-full sm:w-auto rounded-lg border-2 border-[#a78bfa]/80 bg-transparent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#a78bfa] hover:bg-[#a78bfa]/10 active:scale-95 transition-all duration-200 cursor-pointer"
+                    className="w-full sm:w-auto rounded-lg border border-[#a78bfa]/50 bg-[#a78bfa]/5 px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#a78bfa] hover:bg-[#a78bfa]/15 active:scale-95 transition-all duration-200 cursor-pointer"
                   >
                     Meet the Architect
                   </button>
@@ -279,13 +288,34 @@ Tapeouts: RV32IM SoC – 5-Stage Pipelined RISC-V Processor (TSMC 7nm), L2 MESI 
 
               {/* Bottom linear trace decorations */}
               <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#a78bfa]/30 to-transparent" />
+
+              {/* Premium micro-designed scroll indicator */}
+              <div 
+                onClick={() => {
+                  const dashboard = document.getElementById('workstation-dashboard-container');
+                  if (dashboard) {
+                    dashboard.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    window.scrollTo({ top: window.innerHeight * 0.85, behavior: 'smooth' });
+                  }
+                }}
+                className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 cursor-pointer opacity-50 hover:opacity-100 transition-opacity duration-300"
+              >
+                <span className="font-mono text-[9px] text-[#a78bfa] tracking-[0.25em]">// SYS_INITIAL_MONITOR</span>
+                <div className="w-[18px] h-[30px] rounded-full border border-slate-600 flex justify-center p-1">
+                  <motion.div 
+                    animate={{ y: [0, 8, 0] }}
+                    transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+                    className="w-1 h-1.5 rounded-full bg-[#a78bfa]"
+                  />
+                </div>
+              </div>
             </section>
 
             {/* Immersive Workstation Dashboard Panel */}
-            <WorkstationDashboard />
-
-            {/* Interactive Engineering Roadmap */}
-            <EngineeringRoadmap />
+            <div id="workstation-dashboard-container">
+              <WorkstationDashboard />
+            </div>
 
             {/* Flagship RV32IM CPU Showcase */}
             <RV32IMShowcase />
@@ -296,232 +326,6 @@ Tapeouts: RV32IM SoC – 5-Stage Pipelined RISC-V Processor (TSMC 7nm), L2 MESI 
             {/* Comprehensive Toolchain Matrix */}
             <EngineeringToolchain />
 
-            {/* Section 3: Featured Project (RV32IM SoC – 5-Stage Pipelined RISC-V Processor) */}
-            <section className="py-20 md:py-28 lg:py-32 border-b border-[rgba(255,255,255,0.06)]" id="featured-project-showcase">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#a78bfa] block mb-3">
-                  Crown Jewel Showcase
-                </span>
-                <h2 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl uppercase leading-[1.1]">
-                  FEATURED WORK: RV32IM SoC – 5-STAGE PIPELINED RISC-V PROCESSOR
-                </h2>
-
-                <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2 items-center">
-                  
-                  {/* Left: Text & Specs */}
-                  <div>
-                    <div className="flex flex-wrap gap-2.5 mb-6">
-                      <span className="rounded bg-[#a78bfa]/10 border border-[#a78bfa]/20 px-3 py-1 font-mono text-[10px] uppercase font-bold tracking-wider text-[#a78bfa]">
-                        TSMC 7NM FINFET PDK
-                      </span>
-                      <span className="rounded bg-[#10b981]/10 border border-[#10b981]/20 px-3 py-1 font-mono text-[10px] uppercase font-bold tracking-wider text-[#10b981]">
-                        1.2GHz SIGN-OFF SUCCESS
-                      </span>
-                    </div>
-
-                    <p className="font-sans text-lg text-slate-300 leading-relaxed">
-                      RV32IM SoC is a 5-stage pipelined RISC-V processor co-designed with high-efficiency accelerators, sharing L1/L2 coherent memory caches and communicating via non-blocking AXI4 crossbar interconnect switches.
-                    </p>
-
-                    <div className="mt-8 space-y-4 font-sans text-sm text-slate-400">
-                      <div className="flex justify-between border-b border-[rgba(255,255,255,0.04)] pb-2.5">
-                        <span className="text-slate-400">Die Package Size:</span>
-                        <span className="font-mono text-white font-bold">12.54 mm² core size</span>
-                      </div>
-                      <div className="flex justify-between border-b border-[rgba(255,255,255,0.04)] pb-2.5">
-                        <span className="text-slate-400">Peak Dynamic Power:</span>
-                        <span className="font-mono text-[#a78bfa] font-bold">452 mW @ 0.675V supply</span>
-                      </div>
-                      <div className="flex justify-between border-b border-[rgba(255,255,255,0.04)] pb-2.5">
-                        <span className="text-slate-400">Hardware Interfaces:</span>
-                        <span className="font-mono text-white font-bold text-right">LPDDR5 PHY, AXI4 Interconnect, JTAG TAP</span>
-                      </div>
-                    </div>
-
-                    <button
-                      onClick={() => setActiveTab('projects')}
-                      className="mt-10 flex items-center gap-2 rounded-lg bg-[#121212] border border-[rgba(255,255,255,0.1)] px-6 py-3 font-mono text-xs uppercase tracking-wider text-white hover:border-[#a78bfa]/50 transition-all hover:bg-[#161616]"
-                    >
-                      Deep Dive Project Specs <ArrowUpRight className="h-4 w-4 text-[#a78bfa]" />
-                    </button>
-                  </div>
-
-                  {/* Right: Immersive Render representation */}
-                  <div className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#121212] p-4 relative overflow-hidden group shadow-2xl">
-                    <img
-                      src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format&fit=crop"
-                      alt="SoC Die Layout"
-                      referrerPolicy="no-referrer"
-                      className="rounded-lg w-full h-80 object-cover opacity-70 grayscale transition-all duration-500 group-hover:scale-[1.02] group-hover:opacity-90 group-hover:grayscale-0"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent pointer-events-none" />
-                    
-                    {/* Floating label inside image block */}
-                    <div className="absolute bottom-6 left-6 font-mono text-xs text-white bg-black/90 px-4 py-2.5 rounded-lg border border-[rgba(255,255,255,0.08)] flex items-center gap-2 shadow-lg">
-                      <Terminal className="h-4 w-4 text-[#a78bfa]" /> MAPPED DIE PHOTOMASK
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-            </section>
-
-            {/* Section 4: Insights & Research publications */}
-            <section className="py-20 md:py-28 lg:py-32 border-b border-[rgba(255,255,255,0.06)] bg-[#0c0c0c]" id="insights-research">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#a78bfa] block text-center mb-3">
-                  Academic Contributions & Notes
-                </span>
-                <h2 className="font-display text-3xl font-black tracking-tight text-white text-center sm:text-4xl lg:text-5xl uppercase leading-[1.1]">
-                  HARDWARE PUBLICATIONS & INSIGHTS
-                </h2>
-
-                <div className="mt-12 md:mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
-                  
-                  {/* Paper 1 */}
-                  <div 
-                    onClick={() => setActiveTab('portal')}
-                    className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[#121212]/40 p-6 md:p-8 flex flex-col justify-between hover:border-[#a78bfa]/40 cursor-pointer hover:bg-[#151515] transition-all hover:shadow-[0_0_30px_rgba(167,139,250,0.04)] group"
-                  >
-                    <div>
-                      <span className="font-mono text-[9px] uppercase font-bold text-[#a78bfa] tracking-wider">
-                        Research Article / 8-min read
-                      </span>
-                      <h3 className="mt-3 font-display text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#c084fc] transition-colors">
-                        Dynamic IR-Drop Mitigation on 7nm FinFET Power Meshes
-                      </h3>
-                      <p className="mt-4 font-sans text-xs text-[#94a3b8] leading-relaxed">
-                        Analyzing transient voltage droops on deep sub-micron process nodes and implementing localized decouple capacitor placements adjacent to high-speed arithmetic logical groups.
-                      </p>
-                    </div>
-                    <div className="mt-6 pt-4 border-t border-[rgba(255,255,255,0.04)] flex items-center justify-between text-[10px] font-mono text-[#64748b]">
-                      <span>PUBLISHED: JSSC-2025</span>
-                      <span className="text-[#a78bfa] font-bold uppercase flex items-center gap-1">
-                        Read paper <ChevronRight className="h-3 w-3" />
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Paper 2 */}
-                  <div 
-                    onClick={() => setActiveTab('portal')}
-                    className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[#121212]/40 p-6 md:p-8 flex flex-col justify-between hover:border-[#a78bfa]/40 cursor-pointer hover:bg-[#151515] transition-all hover:shadow-[0_0_30px_rgba(167,139,250,0.04)] group"
-                  >
-                    <div>
-                      <span className="font-mono text-[9px] uppercase font-bold text-[#a78bfa] tracking-wider">
-                        System Manual / 12-min read
-                      </span>
-                      <h3 className="mt-3 font-display text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#c084fc] transition-colors">
-                        Formal Validation of MESI Coherence on Multi-Core Pipelines
-                      </h3>
-                      <p className="mt-4 font-sans text-xs text-[#94a3b8] leading-relaxed">
-                        Proving non-deadlocking coherency transitions under heavy snoop collisions using SystemVerilog Assertions (SVA) co-simulated with SymbiYosys formal model checkers.
-                      </p>
-                    </div>
-                    <div className="mt-6 pt-4 border-t border-[rgba(255,255,255,0.04)] flex items-center justify-between text-[10px] font-mono text-[#64748b]">
-                      <span>PUBLISHED: VLSI-2026</span>
-                      <span className="text-[#a78bfa] font-bold uppercase flex items-center gap-1">
-                        Read paper <ChevronRight className="h-3 w-3" />
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Paper 3 */}
-                  <div 
-                    onClick={() => setActiveTab('portal')}
-                    className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[#121212]/40 p-6 md:p-8 flex flex-col justify-between hover:border-[#a78bfa]/40 cursor-pointer hover:bg-[#151515] transition-all hover:shadow-[0_0_30px_rgba(167,139,250,0.04)] group"
-                  >
-                    <div>
-                      <span className="font-mono text-[9px] uppercase font-bold text-[#a78bfa] tracking-wider">
-                        White Paper / 6-min read
-                      </span>
-                      <h3 className="mt-3 font-display text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#c084fc] transition-colors">
-                        Radix-4 Booth Multipliers for Deep Integer Acceleration
-                      </h3>
-                      <p className="mt-4 font-sans text-xs text-[#94a3b8] leading-relaxed">
-                        Synthesizing parameterized multi-stage Booth encoders, mapping timing slacks, and balancing critical latency pipelines to maximize high-performance computing speeds.
-                      </p>
-                    </div>
-                    <div className="mt-6 pt-4 border-t border-[rgba(255,255,255,0.04)] flex items-center justify-between text-[10px] font-mono text-[#64748b]">
-                      <span>PUBLISHED: IEEE-2025</span>
-                      <span className="text-[#a78bfa] font-bold uppercase flex items-center gap-1">
-                        Read paper <ChevronRight className="h-3 w-3" />
-                      </span>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-            </section>
-
-            {/* Section 5: Core Competencies */}
-            <section className="py-20 md:py-28 lg:py-32" id="core-competencies">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#a78bfa] block mb-3">
-                  Expertise Matrix
-                </span>
-                <h2 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl uppercase leading-[1.1]">
-                  CORE TECHNICAL DISCIPLINES
-                </h2>
-
-                <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                  
-                  {/* Skill Card 1 */}
-                  <div className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(15,15,15,0.4)] backdrop-blur-md p-6 md:p-8 hover:bg-[rgba(20,20,20,0.6)] hover:border-[#a78bfa]/30 hover:shadow-[0_0_30px_rgba(167,139,250,0.04)] transition-all duration-300">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#a78bfa]/10 border border-[#a78bfa]/20 text-[#a78bfa] mb-6">
-                      <Terminal className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-display text-base font-bold text-white uppercase tracking-wide">
-                      RTL Coding & Design
-                    </h3>
-                    <p className="mt-3 font-sans text-xs text-[#94a3b8] leading-relaxed">
-                      Synthesizable hardware descriptions written in SystemVerilog, with deep clock-domain crossings checks and structural multipliers pipelining.
-                    </p>
-                  </div>
-
-                  {/* Skill Card 2 */}
-                  <div className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(15,15,15,0.4)] backdrop-blur-md p-6 md:p-8 hover:bg-[rgba(20,20,20,0.6)] hover:border-[#a78bfa]/30 hover:shadow-[0_0_30px_rgba(167,139,250,0.04)] transition-all duration-300">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#a78bfa]/10 border border-[#a78bfa]/20 text-[#a78bfa] mb-6">
-                      <Settings2 className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-display text-base font-bold text-white uppercase tracking-wide">
-                      Physical Synthesis (PPA)
-                    </h3>
-                    <p className="mt-3 font-sans text-xs text-[#94a3b8] leading-relaxed">
-                      Managing die floorplanning boundaries, multi-source clock-tree synthesis balancing, metal routing resistance and timing closure STA reports.
-                    </p>
-                  </div>
-
-                  {/* Skill Card 3 */}
-                  <div className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(15,15,15,0.4)] backdrop-blur-md p-6 md:p-8 hover:bg-[rgba(20,20,20,0.6)] hover:border-[#a78bfa]/30 hover:shadow-[0_0_30px_rgba(167,139,250,0.04)] transition-all duration-300">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#a78bfa]/10 border border-[#a78bfa]/20 text-[#a78bfa] mb-6">
-                      <Cpu className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-display text-base font-bold text-white uppercase tracking-wide">
-                      Computer Architecture
-                    </h3>
-                    <p className="mt-3 font-sans text-xs text-[#94a3b8] leading-relaxed">
-                      Customizing pipelined processors, memory caches coherence topologies, out-of-order execution hazard routing, and AXI4 matrices.
-                    </p>
-                  </div>
-
-                  {/* Skill Card 4 */}
-                  <div className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(15,15,15,0.4)] backdrop-blur-md p-6 md:p-8 hover:bg-[rgba(20,20,20,0.6)] hover:border-[#a78bfa]/30 hover:shadow-[0_0_30px_rgba(167,139,250,0.04)] transition-all duration-300">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#a78bfa]/10 border border-[#a78bfa]/20 text-[#a78bfa] mb-6">
-                      <ShieldCheck className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-display text-base font-bold text-white uppercase tracking-wide">
-                      Formal Verification
-                    </h3>
-                    <p className="mt-3 font-sans text-xs text-[#94a3b8] leading-relaxed">
-                      Defining SystemVerilog Assertions (SVA) to secure coherency boundaries, simulated under Cocotb python frameworks and Yosys check engines.
-                    </p>
-                  </div>
-
-                </div>
-              </div>
-            </section>
-
           </div>
         )}
 
@@ -529,10 +333,7 @@ Tapeouts: RV32IM SoC – 5-Stage Pipelined RISC-V Processor (TSMC 7nm), L2 MESI 
         {activeTab === 'about' && <About />}
 
         {/* PROJECTS LIBRARY VIEW */}
-        {activeTab === 'projects' && <ProjectsLibrary projects={projects} />}
-
-        {/* RESUME VIEW */}
-        {activeTab === 'resume' && <Resume />}
+        {activeTab === 'projects' && <ProjectsLibrary />}
 
         {/* CONTACT VIEW */}
         {activeTab === 'contact' && <Contact />}
